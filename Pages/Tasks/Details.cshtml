@@ -1,0 +1,41 @@
+﻿@page "/Tasks/Details/{id:int}"
+@model WorkControl.Pages.Tasks.DetailsModel
+@{
+    ViewData["Title"] = Model.Task?.Title;
+}
+
+<h2>@Model.Task?.Title</h2>
+<p>@Model.Task?.Description</p>
+
+<div>
+    <strong>Проект:</strong> @Model.Task?.Project?.Name<br />
+    <strong>Срок:</strong> @Model.Task?.Deadline?.ToString("yyyy-MM-dd")<br />
+    <strong>Статус:</strong>
+    @if (Model.Task?.IsCompleted == true)
+    {
+        <span class="badge bg-success">Выполнена</span>
+    }
+    else
+    {
+        <span class="badge bg-warning text-dark">В процессе</span>
+    }
+</div>
+
+<div>
+    <strong>Исполнитель:</strong>
+    @if (Model.Task?.Assignee != null)
+    {
+        <text>@Model.Task.Assignee.UserName</text>
+    }
+    else
+    {
+        <text>Не назначен</text>
+    }
+</div>
+
+<a asp-page="/Project/Details" asp-route-id="@Model.Task?.ProjectId" class="btn btn-secondary">Назад к проекту</a>
+
+@if (Model.CanEditStatusOnly)
+{
+    <a asp-page="/Tasks/Edit" asp-route-id="@Model.Task.Id" class="btn btn-warning">Изменить</a>
+}

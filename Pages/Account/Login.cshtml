@@ -1,0 +1,25 @@
+﻿@page
+@model WorkControl.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Вход";
+}
+
+<h2>Войдите в систему</h2>
+
+<form method="post">
+    <div class="text-danger" asp-validation-summary="ModelOnly"></div>
+
+    <div class="form-group mb-3">
+        <label>Email</label>
+        <input asp-for="Input.Email" class="form-control" />
+        <span asp-validation-for="Input.Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Пароль</label>
+        <input asp-for="Input.Password" type="password" class="form-control" />
+        <span asp-validation-for="Input.Password" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Войти</button>
+</form>

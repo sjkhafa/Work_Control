@@ -1,0 +1,60 @@
+﻿@page
+@model WorkControl.Pages.Project.IndexModel
+@{
+    ViewData["Title"] = "Проекты";
+}
+
+<h2>Фильтры</h2>
+
+<form method="get">
+    <div class="row mb-3">
+
+        <div class="col-md-3">
+            <label class="form-label">Поиск по ID или Названию</label>
+            <input asp-for="Input.SearchString" class="form-control" />
+        </div>
+
+
+        <div class="col-md-3">
+            <label class="form-label">Тип проекта</label>
+            @Html.DropDownList("projectType", new SelectList(Model.ProjectTypes, "Id", "Name"), "Все", new { @class = "form-select" })
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Статус проекта</label>
+            @Html.DropDownList("status", new SelectList(Model.ProjectStatuses, "Id", "Name"), "Все", new { @class = "form-select" })
+        </div>
+
+        <div class="col-md-3 align-self-end">
+            <button type="submit" class="btn btn-primary w-100">Применить фильтры</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Лидер</th>
+            <th>Тип</th>
+            <th>Статус</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var project in Model.Project)
+        {
+            <tr>
+                <td>@project.Id</td>
+                <td>
+                    <a asp-page="/Project/Details" asp-route-id="@project.Id" class="text-decoration-none">
+                        @project.Name
+                    </a>
+                </td>
+                <td>@project.Leader?.UserName</td>
+                <td>@project.ProjectType?.Name</td>
+                <td>@project.Status?.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>

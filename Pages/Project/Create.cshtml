@@ -1,0 +1,56 @@
+﻿@page
+@model WorkControl.Pages.Project.CreateModel
+@{
+    ViewData["Title"] = "Создать проект";
+}
+
+<h2>Создать новый проект</h2>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Название</label>
+        <input asp-for="Input.Name" class="form-control" />
+        <span asp-validation-for="Input.Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Описание</label>
+        <input asp-for="Input.Description" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Лидер проекта</label>
+        @Html.DropDownListFor(
+            m => m.Input.LeaderId,
+            new SelectList(Model.Users, "Id", "UserName"),
+            "Выберите пользователя",
+            new { @class = "form-select" })
+        <span asp-validation-for="Input.LeaderId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Тип проекта</label>
+        @Html.DropDownListFor(
+            m => m.Input.ProjectTypeId,
+            new SelectList(Model.ProjectTypes, "Id", "Name"),
+            "Выберите тип",
+            new { @class = "form-select" })
+        <span asп-validation-for="Input.ProjectTypeId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Статус проекта</label>
+        @Html.DropDownListFor(
+            m => m.Input.StatusId,
+            new SelectList(Model.ProjectStatuses, "Id", "Name"),
+            "Выберите статус",
+            new { @class = "form-select" })
+        <span asp-validation-for="Input.StatusId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+
+    <a asp-page="/Project/Index" class="btn btn-secondary">Отмена</a>
+</form>

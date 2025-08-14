@@ -1,0 +1,51 @@
+﻿@page
+@model WorkControl.Pages.Account.CreateUserModel
+@{
+    ViewData["Title"] = "Создать пользователя";
+}
+
+<h2>Создать нового пользователя</h2>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Email</label>
+        <input asp-for="Input.Email" class="form-control" />
+        <span asp-validation-for="Input.Email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Пароль</label>
+        <input asp-for="Input.Password" type="password" class="form-control" />
+        <span asp-validation-for="Input.Password" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>ФИО</label>
+        <input asp-for="Input.FullName" class="form-control" />
+        <span asp-validation-for="Input.FullName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Номер телефона</label>
+        <input asp-for="Input.PhoneNumber" class="form-control" placeholder="Пример: 79049294870" />
+        <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Роль</label>
+        <select asp-for="Input.Role" class="form-select">
+            @foreach (var role in Model.Roles)
+            {
+                <option value="@role.Name">@role.Name</option>
+            }
+        </select>
+        <span asp-validation-for="Input.Role" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+
+
+    <a asp-page="/Account/Users" class="btn btn-secondary">Отмена</a>
+</form>

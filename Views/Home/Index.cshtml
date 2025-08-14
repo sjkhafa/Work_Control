@@ -1,0 +1,19 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model IEnumerable<WorkControl.Models.Project>
+@inject SignInManager<WorkControl.Models.ApplicationUser> SignInManager
+
+@if (!SignInManager.IsSignedIn(User))
+{
+    <div class="text-center">
+        <h1 class="display-4">Добро пожаловать в WorkControl</h1>
+        <p>Система управления проектами и задачами</p>
+        <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg">Войти</a>
+    </div>
+}
+else
+{
+    <div class="text-center">
+        <h1>Вы уже вошли!</h1>
+        <p><a href="/Project">Перейти к списку проектов</a></p>
+    </div>
+}

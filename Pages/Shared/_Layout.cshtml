@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WorkControl</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WorkControl.styles.css" asp-append-version="true" />
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container">
+                <a class="navbar-brand" asp-page="/Index">WorkControl</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-page="/Index">Главная</a>
+                        </li>
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="container mb-3 d-flex gap-2">
+            <a asp-page="/Account/CreateUser" class="btn btn-success">Добавить пользователя</a>
+
+            <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#changeRoleModal">
+                Изменить роль
+            </button>
+
+            <a asp-page="/Account/Users" class="btn btn-secondary">Список пользователей</a>
+            <a asp-page="/Project/Create" class="btn btn-primary">Создать проект</a>
+        </div>
+    }
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - WorkControl - <a asp-page="/Privacy">Политика конфиденциальности</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+    <div class="modal fade" id="changeRoleModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <form method="post" asp-page="/Account/EditRole">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Изменить роль</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label>Логин или Email</label>
+                            <input name="Input.UserName" id="userNameOrEmail" class="form-control" placeholder="admin@example.com" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Роль</label>
+                            <select name="Input.Role" id="userRole" class="form-select">
+                                <option value="Admin">Admin</option>
+                                <option value="User">User</option>
+                                <option value="Reader">Reader</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">Сохранить</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    @section Scripts {
+        <script>
+            function openChangeRoleModal(userName, role) {
+                document.querySelector("#userNameOrEmail").value = userName || "";
+                document.querySelector("#userRole").value = role || "User";
+
+                var modal = new bootstrap.Modal(document.getElementById("changeRoleModal"));
+                modal.show();
+            }
+
+            window.addEventListener("load", function () {
+                const urlParams = new URLSearchParams(window.location.search);
+                const success = urlParams.get('success');
+
+                if (success === 'true') {
+                    location.href = '/Project'; 
+                }
+            });
+        </script>
+    }
+</body>
+</html>

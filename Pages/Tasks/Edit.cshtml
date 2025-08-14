@@ -1,0 +1,50 @@
+﻿@page "/Tasks/Edit/{id:int}"
+@model WorkControl.Pages.Tasks.EditModel
+@{
+    ViewData["Title"] = "Редактировать задачу";
+}
+
+<h2>Редактировать задачу</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Input.ProjectId" />
+
+    @if (Model.CanEditAll)
+    {
+        <div class="mb-3">
+            <label>Заголовок</label>
+            <input asp-for="Input.Title" class="form-control" />
+            <span asp-validation-for="Input.Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label>Описание</label>
+            <input asp-for="Input.Description" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Срок выполнения</label>
+            <input asp-for="Input.Deadline" class="form-control" type="date" />
+        </div>
+
+        <div class="mb-3">
+            <label>Исполнитель</label>
+            @Html.DropDownList(
+                     "Input.AssigneeId",
+                     new SelectList(Model.Users, "Id", "UserName", Model.Input.AssigneeId),
+                     "Не назначен",
+                     new { @class = "form-select" })
+        </div>
+    }
+
+    <div class="mb-3 form-check">
+        <input asp-for="Input.IsCompleted" class="form-check-input" />
+        <label asp-for="Input.IsCompleted" class="form-check-label">Задача выполнена?</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
